@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Контентная</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23C9723B'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle'%3E%F0%9F%8D%AF%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23C9723B'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle'%3E%F0%9F%8D%AF%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237C2328'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle'%3E%F0%9F%8D%AF%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237C2328'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle'%3E%F0%9F%8D%AF%3C/text%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-title" content="Контентная">
-<meta name="theme-color" content="#C9723B">
+<meta name="theme-color" content="#7C2328">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F6F1EA; --card:#FFFFFF; --ink:#2A2724; --muted:#8A817A;
@@ -164,6 +167,14 @@ button{font:inherit; cursor:pointer; border:none}
   padding:10px 11px; outline:none;
 }
 .pnote:focus{border-color:var(--accent)}
+/* идеи на декабрь */
+.dpart{font-size:17px; font-weight:700; letter-spacing:-.2px; margin:22px 0 10px}
+.dpart:first-child{margin-top:4px}
+.didea{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:13px 14px; margin-bottom:9px; font-size:14px; line-height:1.5; color:#5C544D;
+}
+.didea b{display:block; font-size:15.5px; line-height:1.4; color:var(--ink); margin-bottom:4px}
 .count{font-size:12px; color:var(--muted); margin:16px 0 8px; text-align:center}
 .foot{margin-top:26px; text-align:center; font-size:13px; color:var(--muted); line-height:1.6}
 .foot a{color:var(--accent); text-decoration:none; font-weight:600}
@@ -175,18 +186,76 @@ button{font:inherit; cursor:pointer; border:none}
 }
 .cta.ghost{background:#fff; color:var(--ink); border:1px solid var(--line)}
 .cta:active{transform:scale(.99)}
+/* ====== НОВОГОДНЕЕ ОФОРМЛЕНИЕ (декабрь 2026). Чтобы вернуть обычный вид — удалить этот блок, .stars и скрипт звёзд ====== */
+:root{
+  --bg:#7C2328; --card:#FBF4E9; --ink:#2E2220; --muted:#8C7B70;
+  --accent:#96292E; --accent-soft:#F3DFD3; --line:#EADCC8;
+  --gold:#D8B56A; --gold-deep:#B8914A; --cream:#F8EEDD;
+}
+html{background:#6A1C21}
+body{
+  background:
+    radial-gradient(120% 60% at 50% 0%, #93302F 0%, rgba(147,48,47,0) 70%),
+    linear-gradient(180deg,#812529 0%,#6A1C21 100%) fixed;
+  min-height:100vh;
+}
+body > *:not(.stars){position:relative; z-index:1}
+.stars{position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0}
+.stars i{
+  position:absolute; top:-30px; font-style:normal; color:var(--gold);
+  text-shadow:0 0 8px rgba(216,181,106,.55);
+  animation:starfall linear infinite, startwinkle ease-in-out infinite;
+}
+@keyframes starfall{
+  0%{transform:translate3d(0,-5vh,0) rotate(0deg)}
+  100%{transform:translate3d(var(--dx),110vh,0) rotate(180deg)}
+}
+@keyframes startwinkle{0%,100%{opacity:var(--o)} 50%{opacity:calc(var(--o) * .35)}}
+@media (prefers-reduced-motion:reduce){ .stars i{animation:none; top:var(--y)} }
+
+h1{font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size:31px; line-height:1.05; font-weight:900; color:var(--cream); letter-spacing:.5px; text-transform:uppercase; margin-bottom:6px}
+h1::after{content:' ✦'; color:var(--gold); font-size:20px; vertical-align:4px}
+.sub{color:var(--gold); opacity:.9}
+
+.tab{background:rgba(251,244,233,.08); border-color:rgba(216,181,106,.45); color:var(--cream)}
+.tab.on{background:linear-gradient(180deg,#E6C987,#CFA858); color:#5A161B; border-color:#E6C987}
+
+.today{background:linear-gradient(160deg,#FFF9EF 0%,#F3E2CC 100%); border-color:var(--gold); box-shadow:0 10px 28px rgba(40,8,10,.28)}
+.item,.ev,.pday,.didea,.pempty,.how .box{box-shadow:0 4px 14px rgba(40,8,10,.16)}
+.ev.soon{border-color:var(--gold); background:linear-gradient(180deg,#FFF9EF,#F6E6CF)}
+.btn{background:linear-gradient(180deg,#E6C987,#CFA858); color:#5A161B}
+.btn.ghost{background:var(--card); color:var(--ink); border-color:var(--line)}
+.chip{background:rgba(251,244,233,.08); border-color:rgba(216,181,106,.45); color:var(--cream)}
+.chip.on{background:var(--cream); color:#5A161B; border-color:var(--cream)}
+.fbtn{background:rgba(251,244,233,.08); border-color:rgba(216,181,106,.45); color:var(--cream)}
+.mini,.ev .go,.ev .date{background:#F1E4D0}
+.pnote{background:#FFFBF4}
+.pdate input{background:#F1E4D0}
+
+.cal-note,.cat-desc,.count{color:#EBD3C0}
+.dpart{font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-weight:700; color:var(--cream); font-size:19px}
+#decNote{font-size:15px; line-height:1.5; color:var(--cream); margin:0 0 6px}
+.dpart::before{content:'✦ '; color:var(--gold); font-size:14px}
+.how{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 16px 14px; box-shadow:0 4px 14px rgba(40,8,10,.16)}
+.how .box{background:#FFFBF4; box-shadow:none}
+.cta{background:linear-gradient(180deg,#E6C987,#CFA858); color:#5A161B}
+.cta.ghost{background:transparent; color:var(--cream); border-color:rgba(216,181,106,.55)}
+.foot{color:#EBD3C0}
+.foot a{color:var(--gold)}
+/* ====== конец новогоднего оформления ====== */
 </style>
 </head>
 <body>
+<div class="stars" id="stars" aria-hidden="true"></div>
 
-<h1>Контентная</h1>
+<h1>КОНТЕНТНАЯ</h1>
 <div class="sub">Здесь всегда есть идеи 🦁</div>
 
 <div class="tabs">
   <button class="tab on" data-tab="ideas">💡 Идеи</button>
+  <button class="tab" data-tab="dec">🎄 Идеи на декабрь</button>
   <button class="tab" data-tab="plan">🗓 План</button>
-  <button class="tab" data-tab="cal">📅 События октября</button>
-  <button class="tab" data-tab="how">❓ Как</button>
+  <button class="tab" data-tab="how">📖 Как пользоваться</button>
 </div>
 
 <div id="tab-plan" style="display:none">
@@ -196,6 +265,11 @@ button{font:inherit; cursor:pointer; border:none}
     <button class="fbtn" id="planDemo">Показать пример</button>
   </div>
   <div id="planList"></div>
+</div>
+
+<div id="tab-dec" style="display:none">
+  <div class="cal-note" id="decNote"></div>
+  <div id="decList"></div>
 </div>
 
 <div id="tab-how" style="display:none">
@@ -231,10 +305,22 @@ button{font:inherit; cursor:pointer; border:none}
 </div>
 
 <script src="ideas.js?v=21"></script>
-<script src="calendar.js?v=22"></script>
+<script src="december.js?v=10"></script>
 <script>
 const tg = window.Telegram?.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#812529'); tg.setBackgroundColor('#6A1C21'); } catch (e) {} }
+
+// ——— новогодние звёзды на фоне ———
+(function(){
+  const box = document.getElementById('stars'); if (!box) return;
+  const r = (a, b) => a + Math.random() * (b - a);
+  let h = '';
+  for (let k = 0; k < 26; k++){
+    const dur = r(14, 30);
+    h += `<i style="left:${r(0,100).toFixed(1)}%; --y:${r(0,100).toFixed(0)}vh; font-size:${r(8,18).toFixed(0)}px; --o:${r(.35,.9).toFixed(2)}; --dx:${r(-40,40).toFixed(0)}px; animation-duration:${dur.toFixed(1)}s, ${r(2.5,5).toFixed(1)}s; animation-delay:${(-r(0,dur)).toFixed(1)}s, ${(-r(0,5)).toFixed(1)}s">${k % 4 ? '✦' : '★'}</i>`;
+  }
+  box.innerHTML = h;
+})();
 
 const KEY = 'idei_storis_v1';
 let state; try { state = JSON.parse(localStorage.getItem(KEY)) || {fav:[],used:[]}; }
@@ -430,7 +516,7 @@ function renderHow(){
 
     <h3>3. Как работать с приложением</h3>
     <div class="step"><div class="n">1</div><div>Утром открой «Идею дня» или крути кубик, пока не зацепит</div></div>
-    <div class="step"><div class="n">2</div><div>Проверь вкладку «Поводы» — вдруг сегодня подходящая дата</div></div>
+    <div class="step"><div class="n">2</div><div>Загляни во вкладку «Идеи на декабрь» — там идеи под конец года</div></div>
     <div class="step"><div class="n">3</div><div>Нажми «＋ в план» на тех идеях, что откликнулись</div></div>
     <div class="step"><div class="n">4</div><div>Снял и выложил — отметь идею как использованную, чтобы не повторяться</div></div>
 
@@ -482,19 +568,30 @@ function renderCal(){
   });
 }
 
+// ——— Идеи на декабрь ———
+function renderDec(){
+  document.getElementById('decNote').textContent = DEC_NOTE;
+  const esc = x => x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  document.getElementById('decList').innerHTML = DEC.map(p =>
+    `<div class="dpart">${esc(p.part)}</div>` + p.sections.map(sec =>
+      sec.items.map(it => `<div class="didea"><b>${esc(it.t)}</b>${esc(it.d)}</div>`).join('')).join('')).join('');
+}
+
 function switchTab(name){
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   document.getElementById('tab-ideas').style.display = name === 'ideas' ? '' : 'none';
   document.getElementById('tab-plan').style.display  = name === 'plan'  ? '' : 'none';
   document.getElementById('tab-how').style.display   = name === 'how'   ? '' : 'none';
   document.getElementById('tab-cal').style.display   = name === 'cal'   ? '' : 'none';
+  document.getElementById('tab-dec').style.display   = name === 'dec'   ? '' : 'none';
   if (name === 'plan') renderPlan();
   document.querySelector('.ctas').style.display       = name === 'ideas' ? 'flex' : 'none';
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
 renderToday(); renderCats(); renderList(); renderCount(); renderPlan(); renderHow();
-try { renderCal(); } catch (e) { document.getElementById('calNote').textContent = 'Календарь не загрузился, обнови страницу.'; }
+try { renderDec(); } catch (e) { document.getElementById('decNote').textContent = 'Идеи не загрузились, обнови страницу.'; }
+// календарь событий выключен 10.12.2026 (вкладку убрали); чтобы вернуть — кнопка вкладки, calendar.js и вызов renderCal()
 </script>
 </body>
 </html>
